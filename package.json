@@ -1,0 +1,37 @@
+{
+  "name": "doomify-skills",
+  "version": "1.2.0",
+  "description": "Modular UI/UX design engineering agent skills suite for Web & React Native (doomify, doomify-alignment, doomify-icons, doomify-avatars).",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "doomify-skills": "./bin/install.mjs"
+  },
+  "files": [
+    "bin/",
+    "skills/",
+    "README.md"
+  ],
+  "keywords": [
+    "agent-skills",
+    "skills",
+    "doomify",
+    "ai-agent",
+    "ui-design",
+    "design-engineering",
+    "design-system",
+    "react",
+    "react-native",
+    "tailwind",
+    "figma"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "install-skills": "node ./bin/install.mjs",
+    "list-skills": "node ./bin/install.mjs --list",
+    "verify-math": "python3 ./skills/doomify/scripts/verify_design_math.py",
+    "audit-ui": "python3 ./skills/doomify/scripts/audit_ui_code.py"
+  }
+}
