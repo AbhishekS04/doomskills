@@ -9,7 +9,7 @@ description: >-
 license: MIT
 metadata:
   author: Abhishek
-  version: "1.0.0"
+  version: "2.0.0"
   platforms: "web,react-native"
 ---
 
@@ -17,10 +17,17 @@ metadata:
 
 Upgrade user avatars, workspace badges, onboarding moments, and empty-state illustrations on an **existing** Web or React Native UI using your prioritized libraries (**Winkfold** and **Trazo**) without altering unrelated layouts or design tokens.
 
-## Non-Negotiable Library Priorities (`MUST`)
+## Non-Negotiable Library Priorities & Lookup (`MUST`)
 
-1. **Avatars (Priority 1):** **`Winkfold`** (`https://winkfold.dev/`) — deterministic geometric/animated SVG avatar packs (e.g., Bauhaus, Planets, Poppies).
-2. **Stickers & Playful Illustrations (Priority 2):** **`Trazo`** (`https://trazo.akoder.xyz/`) — hand-drawn crayon/wax-textured SVG stickers & vector illustrations.
+Query exact avatar packs and sticker slugs via [`scripts/lookup.py`](./scripts/lookup.py) (bundled **195 Winkfold avatars + 162 Trazo stickers** — never guess names):
+
+```bash
+python3 scripts/lookup.py avatar --pack bauhaus
+python3 scripts/lookup.py sticker coffee notebook music
+```
+
+1. **Avatars (Priority 1):** **`Winkfold`** (`https://winkfold.dev/`, `npm install @winkfold/avatars`) — 195 deterministic SVG avatars across 10 packs (`doodles`, `blocks`, `profiles`, `bloom`, `stamps`, `pixels`, `blots`, `bauhaus`, `planets`, `petals`) + URL API.
+2. **Stickers & Playful Illustrations (Priority 2):** **`Trazo`** (`https://trazo.akoder.xyz/`, `npm i trazo-stickers`) — 162 hand-drawn crayon/wax-textured SVG stickers across 14 categories.
 
 ---
 

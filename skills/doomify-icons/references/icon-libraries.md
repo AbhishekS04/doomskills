@@ -6,13 +6,13 @@ Self-contained reference for `doomify-icons`. User icon selections strictly over
 
 ## 1. Strict Icon Library Priority (`1 → 5`)
 
-| Priority | Library | URL | Strengths & Style Notes | Supported Targets |
+| Priority | Library | URL | Packages & Verified Catalog | Supported Targets |
 |---|---|---|---|---|
-| **1 (Primary)** | **D2 Studio Icons** (`icons-d2`) | `https://icons.d2studio.dev/` | Primary hub bundling multi-style packs (*Solar* Duotone/Outline/Bold, *Pixelarticons*, *Sticker*, *Vadivam*) + MCP & animated support | **Web & React Native**, Vue, Svelte, Angular, raw SVG |
-| **2** | **PixilUI Icons** | `https://icons.pixilui.com/` | Animated, hover-interactive UI & AI/agent stateful icons (waiting, working, done, failed) | Web (React, Tailwind, shadcn); raw SVG for RN if needed |
-| **3** | **Reicon** | `https://reicon.dev/` | 2,700+ handcrafted `24×24` pixel-perfect icons in **Outline** and **Filled** weights | **Web & React Native**, Vue, Svelte, Angular, Flutter, SVG |
-| **4** | **Made of Jelly** | `https://madeofjelly.com/` | 4th-priority user source — inspect directly when Priorities 1–3 lack the icon | Verify export format directly at source |
-| **5** | **Boxicons** | `https://boxicons.com/` | Open-source minimalist UI icons (**Regular** outline, **Solid** filled) and brand logos | Web fonts, CSS, SVG components (raw SVG via `react-native-svg` on RN) |
+| **1 (Primary)** | **D2 Studio Icons** (`icons-d2`) | `https://icons.d2studio.dev/` | `@icons-d2/react` · `@icons-d2/react-native` — **14,458 icons** (*Solar* 10,152 [Bold/Bold Duotone/Line Duotone/Linear/Outline/Broken], *Pixelarticons* 1,036, *Sticker* 1,200, *Vadivam* 2,070) + MCP | **Web & React Native**, Vue, Svelte, Angular, SVG |
+| **2** | **PixilUI Icons** | `https://icons.pixilui.com/` | `@pixilui/icons` — **1,653 animated & stateful icons** (AI jobs & everyday UI) | Web (React, Tailwind, shadcn); raw SVG for RN |
+| **3** | **Reicon** | `https://reicon.dev/` | `reicon-react` · `reicon-react-native` — **2,707 icons** (`Outline`, `Filled`) on `24×24` grid | **Web & React Native**, Vue, Svelte, Angular, Flutter, SVG |
+| **4** | **Made of Jelly** | `https://madeofjelly.com/` | `madeofjelly` — **100 animated icons** (`reply`, `repost`, `like`, `views`, `bookmark`, `share`, `bell`, `camera`, etc.) | Web (React / SVG) |
+| **5** | **Boxicons** | `https://boxicons.com/` | `@boxicons/react` — **2,179 icons** (`basic` Regular 1,884, `filled` Solid 1,884, `brands` Logos 295) | Web fonts, CSS, React/SVG (raw SVG via `react-native-svg` on RN) |
 
 ---
 

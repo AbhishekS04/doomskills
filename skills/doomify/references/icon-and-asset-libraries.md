@@ -2,19 +2,33 @@
 
 User asset library selections take strict priority over all general recommendations (such as Phosphor or Lucide).
 
+## Deterministic Asset Lookup (`MUST` — Zero Guessing)
+
+Never guess icon names or silently swap unrelated icons. Query the bundled **21,097-icon + 195-avatar + 162-sticker catalog** via [`scripts/lookup.py`](../scripts/lookup.py):
+
+```bash
+# Walks Priority 1 -> 5 strictly; returns exact slugs, packages, harmonization flags, or NOT_FOUND escalation
+python3 scripts/lookup.py icon search calendar trash settings --tone duotone
+python3 scripts/lookup.py icon home wallet chart --tone outline --platform rn
+
+# Browse Winkfold avatar packs & search Trazo stickers
+python3 scripts/lookup.py avatar --pack bauhaus
+python3 scripts/lookup.py sticker coffee notebook music
+```
+
 ---
 
 ## 1. Icon Libraries (Strict Priority 1 → 5)
 
 For **every single icon** on Web or React Native, resolve icons in this exact priority order:
 
-| Priority | Library | URL | Strengths & Style Notes | Supported Targets |
+| Priority | Library | URL | Packages & Verified Catalog | Supported Targets |
 |---|---|---|---|---|
-| **1 (Primary)** | **D2 Studio Icons** (`icons-d2`) | `https://icons.d2studio.dev/` | Primary icon hub bundling multi-style packs (*Solar* including Duotone/Outline/Bold, *Pixelarticons*, *Sticker*, *Vadivam*) plus MCP & animated support | **Web & React Native**, Vue, Svelte, Angular, raw SVG |
-| **2** | **PixilUI Icons** | `https://icons.pixilui.com/` | Animated, hover-interactive UI & AI/agent stateful icons (waiting, working, done, failed) | Web (React, Tailwind CSS, shadcn); export raw SVG for RN if needed |
-| **3** | **Reicon** | `https://reicon.dev/` | 2,700+ handcrafted `24×24` pixel-perfect icons in **Outline** and **Filled** weights | **Web & React Native**, Vue, Svelte, Angular, Flutter, SVG |
-| **4** | **Made of Jelly** | `https://madeofjelly.com/` | 4th-priority user-selected icon source — inspect directly when Priorities 1–3 do not provide the icon | Verify export format directly at source |
-| **5** | **Boxicons** | `https://boxicons.com/` | Broad open-source library of clean minimalist UI icons (**Regular** outline, **Solid** filled) and brand logos | Web fonts, CSS, SVG components (raw SVG via `react-native-svg` on RN) |
+| **1 (Primary)** | **D2 Studio Icons** (`icons-d2`) | `https://icons.d2studio.dev/` | `@icons-d2/react` · `@icons-d2/react-native` — **14,458 icons** (*Solar* 10,152 [Bold/Bold Duotone/Line Duotone/Linear/Outline/Broken], *Pixelarticons* 1,036, *Sticker* 1,200, *Vadivam* 2,070) + MCP | **Web & React Native**, Vue, Svelte, Angular, SVG |
+| **2** | **PixilUI Icons** | `https://icons.pixilui.com/` | `@pixilui/icons` — **1,653 animated & stateful icons** (AI jobs: `reasoning`, `model`, `plan`, `stream`, `queued`, `done`, everyday UI) | Web (React, Tailwind, shadcn); static SVG for RN |
+| **3** | **Reicon** | `https://reicon.dev/` | `reicon-react` · `reicon-react-native` — **2,707 icons** (`Outline`, `Filled`) on `24×24` grid | **Web & React Native**, Vue, Svelte, Angular, Flutter, SVG |
+| **4** | **Made of Jelly** | `https://madeofjelly.com/` | `madeofjelly` — **100 animated icons** (`reply`, `repost`, `like`, `views`, `bookmark`, `share`, `bell`, `camera`, etc.) | Web (React / SVG) |
+| **5** | **Boxicons** | `https://boxicons.com/` | `@boxicons/react` — **2,179 icons** (`basic` Regular 1,884, `filled` Solid 1,884, `brands` Logos 295) | Web fonts, CSS, React/SVG (raw SVG via `react-native-svg` on RN) |
 
 ---
 
@@ -169,5 +183,5 @@ Use these dedicated libraries instead of bland colored-circle initials or generi
 
 | Priority | Library | URL | Role & Best Use Case | Web & React Native Integration Notes |
 |---|---|---|---|---|
-| **1 (Avatars)** | **Winkfold** | `https://winkfold.dev/` | Expressive, deterministic animated/geometric SVG avatars across themed packs (Bauhaus, Planets, Poppies) | **Web:** Zero-dep React, RSC, Web Components, or URL API. **React Native:** Render via `react-native-svg` (`SvgUri` / bundled SVG) or `expo-image` with offline high-contrast initials fallback. Always add a subtle `1px` inner border/ring. |
-| **2 (Stickers & Illustrations)** | **Trazo** | `https://trazo.akoder.xyz/` | Hand-drawn crayon/wax-textured SVG stickers & playful vector illustrations | **Web:** Copy-paste SVG or React/Vue/Svelte package. **React Native:** Bundle static SVG assets via `react-native-svg`. Use selectively for consumer/creative empty states & onboarding — **omit** in austere B2B/financial screens unless expressive style is requested. |
+| **1 (Avatars)** | **Winkfold** | `https://winkfold.dev/` | `npm install @winkfold/avatars` — **195 avatars across 10 packs** (`doodles`, `blocks`, `profiles`, `bloom`, `stamps`, `pixels`, `blots`, `bauhaus`, `planets`, `petals`) + URL API `https://winkfold.dev/api/avatar?name={name}&variant={variant}&size={size}&format={format}` | **Web:** React, RSC, Web Components, or URL API. **React Native:** `react-native-svg` (`SvgUri`) or `expo-image` + offline initials fallback. Always add a `1px` inner ring. |
+| **2 (Stickers & Illustrations)** | **Trazo** | `https://trazo.akoder.xyz/` | `npm i trazo-stickers` — **162 hand-drawn SVG stickers across 14 categories** (`arrows`, `cats`, `characters`, `food`, `games`, `hearts`, `music`, `nature`, `ocean`, `retro-tech`, `school`, `sports`, `symbols`, `winter`) | **Web:** `trazo-stickers` or copy-paste SVG. **React Native:** Bundle static SVG assets via `react-native-svg`. Use selectively for consumer/creative empty states — **omit** in austere B2B/financial screens. |

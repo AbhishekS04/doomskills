@@ -1,0 +1,282 @@
+{
+  "scraped_at": "2026-12-28T00:15:30Z",
+  "totals": {
+    "web_components": 3094,
+    "rn_components": 280,
+    "icons": 21097,
+    "avatars": 195,
+    "stickers": 162
+  },
+  "sources": [
+    {
+      "id": "beui",
+      "group": "web_components",
+      "priority": 1,
+      "url": "https://beui.dev/",
+      "status": "ok",
+      "method_used": "registry",
+      "item_count": 248,
+      "error": null
+    },
+    {
+      "id": "toggle-supply",
+      "group": "web_components",
+      "priority": 2,
+      "url": "https://www.toggle.supply/",
+      "status": "ok",
+      "method_used": "html",
+      "item_count": 17,
+      "error": null
+    },
+    {
+      "id": "bklit-charts",
+      "group": "web_components",
+      "priority": 3,
+      "url": "https://bklit.com/charts",
+      "status": "ok",
+      "method_used": "registry+llms",
+      "item_count": 63,
+      "error": null
+    },
+    {
+      "id": "unlumen-ui",
+      "group": "web_components",
+      "priority": 4,
+      "url": "https://ui.unlumen.com/components",
+      "status": "ok",
+      "method_used": "html+registry",
+      "item_count": 56,
+      "error": null
+    },
+    {
+      "id": "dotmatrix",
+      "group": "web_components",
+      "priority": 5,
+      "url": "https://dotmatrix.zzzzshawn.cloud/",
+      "status": "ok",
+      "method_used": "registry",
+      "item_count": 91,
+      "error": null
+    },
+    {
+      "id": "watermelon-ui",
+      "group": "web_components",
+      "priority": 6,
+      "url": "https://ui.watermelon.sh/home",
+      "status": "ok",
+      "method_used": "api",
+      "item_count": 849,
+      "error": null
+    },
+    {
+      "id": "smoothui",
+      "group": "web_components",
+      "priority": 7,
+      "url": "https://smoothui.dev/",
+      "status": "ok",
+      "method_used": "llms-json",
+      "item_count": 380,
+      "error": null
+    },
+    {
+      "id": "opensourceui",
+      "group": "web_components",
+      "priority": 8,
+      "url": "https://opensourceui.in/",
+      "status": "ok",
+      "method_used": "html+sitemap",
+      "item_count": 98,
+      "error": null
+    },
+    {
+      "id": "componentry",
+      "group": "web_components",
+      "priority": 9,
+      "url": "https://componentry.dev/",
+      "status": "ok",
+      "method_used": "registry+llms",
+      "item_count": 59,
+      "error": null
+    },
+    {
+      "id": "reactbits",
+      "group": "web_components",
+      "priority": 10,
+      "url": "https://reactbits.dev/",
+      "status": "ok",
+      "method_used": "llms+manifest",
+      "item_count": 496,
+      "error": null
+    },
+    {
+      "id": "obsidian-ui",
+      "group": "web_components",
+      "priority": 11,
+      "url": "https://www.obsidianui.dev/components",
+      "status": "partial",
+      "method_used": "registry+llms",
+      "item_count": 72,
+      "error": "59 of 72 registry items have no published docs page (404 on /markdown/docs/<slug>.md); names, categories and install metadata preserved"
+    },
+    {
+      "id": "uiarc",
+      "group": "web_components",
+      "priority": 12,
+      "url": "https://uiarc.dev/components/",
+      "status": "ok",
+      "method_used": "catalog.json",
+      "item_count": 352,
+      "error": null
+    },
+    {
+      "id": "easyui",
+      "group": "web_components",
+      "priority": 13,
+      "url": "https://easyui.site/",
+      "status": "ok",
+      "method_used": "registry+llms",
+      "item_count": 158,
+      "error": null
+    },
+    {
+      "id": "great-ui",
+      "group": "web_components",
+      "priority": 14,
+      "url": "https://www.great-ui.com/components",
+      "status": "ok",
+      "method_used": "registry+html",
+      "item_count": 52,
+      "error": null
+    },
+    {
+      "id": "rareui",
+      "group": "web_components",
+      "priority": 15,
+      "url": "https://www.rareui.com/components",
+      "status": "ok",
+      "method_used": "llms+registry",
+      "item_count": 37,
+      "error": null
+    },
+    {
+      "id": "transitions-dev",
+      "group": "web_components",
+      "priority": 16,
+      "url": "https://transitions.dev/",
+      "status": "ok",
+      "method_used": "llms+markdown",
+      "item_count": 66,
+      "error": null
+    },
+    {
+      "id": "react-native-reusables",
+      "group": "rn_components",
+      "priority": 1,
+      "url": "https://reactnativereusables.com/",
+      "status": "ok",
+      "method_used": "github-docs",
+      "item_count": 37,
+      "error": null
+    },
+    {
+      "id": "heroui-native",
+      "group": "rn_components",
+      "priority": 2,
+      "url": "https://www.heroui.com/",
+      "status": "ok",
+      "method_used": "llms",
+      "item_count": 110,
+      "error": null
+    },
+    {
+      "id": "tamagui",
+      "group": "rn_components",
+      "priority": 3,
+      "url": "https://tamagui.dev/ui/intro",
+      "status": "ok",
+      "method_used": "docs-markdown",
+      "item_count": 43,
+      "error": null
+    },
+    {
+      "id": "expo-ui",
+      "group": "rn_components",
+      "priority": 4,
+      "url": "https://docs.expo.dev/versions/latest/sdk/ui/",
+      "status": "ok",
+      "method_used": "docs-markdown",
+      "item_count": 90,
+      "error": null
+    },
+    {
+      "id": "d2studio-icons",
+      "group": "icons",
+      "priority": 1,
+      "url": "https://icons.d2studio.dev/",
+      "status": "ok",
+      "method_used": "iconify+github",
+      "item_count": 14458,
+      "error": null
+    },
+    {
+      "id": "pixilui-icons",
+      "group": "icons",
+      "priority": 2,
+      "url": "https://icons.pixilui.com/",
+      "status": "ok",
+      "method_used": "icons.json+registry",
+      "item_count": 1653,
+      "error": null
+    },
+    {
+      "id": "reicon",
+      "group": "icons",
+      "priority": 3,
+      "url": "https://reicon.dev/",
+      "status": "ok",
+      "method_used": "llms-icons",
+      "item_count": 2707,
+      "error": null
+    },
+    {
+      "id": "madeofjelly",
+      "group": "icons",
+      "priority": 4,
+      "url": "https://madeofjelly.com/",
+      "status": "ok",
+      "method_used": "github+html",
+      "item_count": 100,
+      "error": null
+    },
+    {
+      "id": "boxicons",
+      "group": "icons",
+      "priority": 5,
+      "url": "https://boxicons.com/",
+      "status": "ok",
+      "method_used": "npm-package+html",
+      "item_count": 2179,
+      "error": null
+    },
+    {
+      "id": "winkfold",
+      "group": "avatars_stickers",
+      "priority": 1,
+      "url": "https://winkfold.dev/",
+      "status": "ok",
+      "method_used": "api+llms",
+      "item_count": 195,
+      "error": null
+    },
+    {
+      "id": "trazo",
+      "group": "avatars_stickers",
+      "priority": 2,
+      "url": "https://trazo.akoder.xyz/",
+      "status": "ok",
+      "method_used": "llms-full",
+      "item_count": 162,
+      "error": null
+    }
+  ]
+}

@@ -9,7 +9,7 @@ description: >-
 license: MIT
 metadata:
   author: Abhishek
-  version: "1.0.0"
+  version: "2.0.0"
   platforms: "web,react-native"
 ---
 
@@ -19,12 +19,19 @@ Add, replace, audit, or harmonize icons in an **existing** Web or React Native U
 
 ## Non-Negotiable Priority Order (`MUST`)
 
-Resolve **every single icon** strictly in this order before considering the next library:
-1. **`D2 Studio Icons`** (`https://icons.d2studio.dev/`) — Primary hub (*Solar Duotone / Outline / Bold*, *Pixelarticons*, *Sticker*, *Vadivam*)
-2. **`PixilUI Icons`** (`https://icons.pixilui.com/`) — Animated & stateful UI/agent icons
-3. **`Reicon`** (`https://reicon.dev/`) — 2,700+ `24×24` Outline & Filled icons (Web + RN)
-4. **`Made of Jelly`** (`https://madeofjelly.com/`) — 4th-priority user source
-5. **`Boxicons`** (`https://boxicons.com/`) — Regular, Solid & Brand icons
+Resolve **every single icon** deterministically by running [`scripts/lookup.py`](./scripts/lookup.py) against the bundled **21,097-icon catalog** (never guess icon names and never read `data/icons.json.gz` directly):
+
+```bash
+python3 scripts/lookup.py icon search calendar trash settings --tone duotone
+python3 scripts/lookup.py icon home wallet chart --tone outline --platform rn
+```
+
+Priority chain enforced automatically by `lookup.py`:
+1. **`D2 Studio Icons`** (`https://icons.d2studio.dev/`, `@icons-d2/react` / `@icons-d2/react-native`, 14,458 icons)
+2. **`PixilUI Icons`** (`https://icons.pixilui.com/`, `@pixilui/icons`, 1,653 animated/stateful icons)
+3. **`Reicon`** (`https://reicon.dev/`, `reicon-react` / `reicon-react-native`, 2,707 Outline/Filled icons)
+4. **`Made of Jelly`** (`https://madeofjelly.com/`, `madeofjelly`, 100 animated icons)
+5. **`Boxicons`** (`https://boxicons.com/`, `@boxicons/react`, 2,179 Regular/Solid/Brand icons)
 
 ---
 

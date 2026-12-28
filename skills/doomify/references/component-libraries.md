@@ -2,6 +2,16 @@
 
 User library selections take strict priority over general defaults. Always walk down the ranked list for the target platform before considering external fallbacks.
 
+## Deterministic Catalog Lookup (`MUST` — Zero Guessing)
+
+Do **not** guess which components exist or hallucinate install commands. Query the bundled **3,094 Web + 280 RN component catalog** via [`scripts/lookup.py`](../scripts/lookup.py) (filters to `free` tier by default and ranks by user priority):
+
+```bash
+python3 scripts/lookup.py component "command palette" "area chart" "pricing" --platform web
+python3 scripts/lookup.py component "dialog" "tabs" "date picker" --platform rn
+# Add --tier all only when the user approves Pro components
+```
+
 ---
 
 ## 1. Web Component Libraries (Strict Priority 1 → 16)
@@ -32,7 +42,7 @@ For any Web UI component, block, chart, loader, or micro-interaction, check libr
 - **Loading & Matrix Status Indicators:** Jump directly to **#5 Dotmatrix** (complementing geometry-matched skeleton screens for content blocks).
 - **Device Mockups (iPhone/MacBook/Browser Frames):** Check **#8 OpenSourceUI**.
 - **Pure-CSS State Micro-Transitions (Zero JS Overhead):** Check **#16 Transitions.dev** (or **#2 Toggle Supply** for minimal vanilla HTML/CSS/JS components).
-- **General React UI Components & Page Blocks:** Walk **#1 BeUI → #2 Toggle Supply** *(port minimal patterns if fitting)* **→ #4 Unlumen UI → #6 Watermelon UI → #7 SmoothUI → #8 OpenSourceUI → #9–#15** in order. When planning offline without querying a live registry, mark specific component names as `[VERIFY AT REGISTRY]` before coding.
+- **General React UI Components & Page Blocks:** Run `python3 scripts/lookup.py component "<need>" --platform web` (automatically walks **#1 BeUI → #16 Transitions.dev**, prefers free tier, and returns exact `install_cmd` + docs URL).
 
 ### Accessible Headless Foundation Rule (`MUST`)
 Most of the 16 libraries above are **copy-in, code-ownership Tailwind/Motion registries**. Whenever an interactive widget requires complex WAI-ARIA semantics, focus trapping, roving tabindex, collision positioning, or i18n (**Dialog, AlertDialog, Combobox, Select, Dropdown Menu, Popover, Tabs, Tooltip, Data Table**):

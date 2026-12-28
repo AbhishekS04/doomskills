@@ -10,7 +10,7 @@ description: >-
 license: MIT
 metadata:
   author: Abhishek
-  version: "1.2.0"
+  version: "2.0.0"
   platforms: "web,react-native"
 ---
 
@@ -37,7 +37,8 @@ User library preferences override all general defaults. Load the dedicated refer
   - Check Priority 1 first for **every** icon, then 2 → 3 → 4 → 5 in order.
   - Harmonize any fallback icon to match the primary library's size, stroke weight, viewBox padding, and tone mode.
   - **`MUST`:** If none of the 5 libraries has a suitable icon, **stop and tell the user** instead of silently substituting an unrelated icon.
-- **Avatars & Stickers:** `1. Winkfold` (avatars) and `2. Trazo` (stickers/illustrations). See [icon-and-asset-libraries.md](./references/icon-and-asset-libraries.md).
+- **Avatars & Stickers:** `1. Winkfold` (`@winkfold/avatars`, 195 avatars / 10 packs) and `2. Trazo` (`trazo-stickers`, 162 stickers / 14 categories). See [icon-and-asset-libraries.md](./references/icon-and-asset-libraries.md).
+- **`MUST` Zero-Guessing Catalog Lookup:** Never guess whether a component, icon, avatar, or sticker exists—query the bundled 24,828-item local catalog with [`scripts/lookup.py`](./scripts/lookup.py) (`component`, `icon`, `avatar`, `sticker`) so Priority `1 → 16` Web, `1 → 4` RN, `1 → 5` Icons, free-vs-pro tiers, and exact install commands are verified deterministically. Never read the compressed `data/*.json.gz` files directly.
 
 ---
 
@@ -109,6 +110,7 @@ Follow these phases in order. Load only the reference file(s) needed for the act
 | [references/figma-and-code-workflows.md](./references/figma-and-code-workflows.md) | Running Figma-first (4 variable types + DTCG motion, MCP, mobile handoff) or Code-first workflows |
 | [references/research-and-concepts.md](./references/research-and-concepts.md) | Inspiration sources, 5-axis rubric, Web + Editorial + Mobile benchmarks, 3-concept scoring, page adaptations |
 | [references/qa-and-unslop-checklist.md](./references/qa-and-unslop-checklist.md) | 5 platform-tagged QA gates + Web/Mobile Unslop checklist |
+| [`scripts/lookup.py`](./scripts/lookup.py) | Deterministic priority-aware search across 3,094 Web + 280 RN components, 21,097 icons, 195 Winkfold avatars & 162 Trazo stickers |
 | [`scripts/verify_design_math.py`](./scripts/verify_design_math.py) | Verifying contrast (incl. alpha), `clamp()`, `oklch`/`hex-to-oklch`, springs, concentric radii, ramps, optical buttons |
 | [`scripts/analyze_reference_image.py`](./scripts/analyze_reference_image.py) | Measuring DPR, Hex/OKLCH palette, bands, margins/gutters, cap-height text, and 4px grid compliance |
 | [`scripts/audit_ui_code.py`](./scripts/audit_ui_code.py) | Programmatic static craft & accessibility linter (raw hex, focus rings, z-index, clamp, layout animations, emoji chrome) |

@@ -8,8 +8,8 @@ Self-contained reference for `doomify-avatars`.
 
 | Priority | Library | URL | Role & Best Use Case | Web & React Native Integration |
 |---|---|---|---|---|
-| **1 (Avatars)** | **Winkfold** | `https://winkfold.dev/` | Expressive, deterministic animated/geometric SVG avatars across themed packs (Bauhaus, Planets, Poppies) | **Web:** Zero-dependency React, RSC, Web Components, or URL API. **React Native:** Render via `react-native-svg` (`SvgUri` / bundled SVG) or `expo-image`, backed by an offline high-contrast initials fallback. |
-| **2 (Stickers)** | **Trazo** | `https://trazo.akoder.xyz/` | Hand-drawn crayon/wax-textured SVG stickers & playful vector illustrations | **Web:** Copy-paste SVG or React/Vue/Svelte component package. **React Native:** Bundle static SVGs via `react-native-svg`. Use selectively for consumer/creative empty states, onboarding, and interactive moments. |
+| **1 (Avatars)** | **Winkfold** | `https://winkfold.dev/` | `npm install @winkfold/avatars` — **195 avatars across 10 packs** (`doodles`, `blocks`, `profiles`, `bloom`, `stamps`, `pixels`, `blots`, `bauhaus`, `planets`, `petals`) + URL API `https://winkfold.dev/api/avatar?name={name}&variant={variant}&size={size}&format={format}` | **Web:** React, RSC, Web Components, or URL API. **React Native:** `react-native-svg` (`SvgUri` / bundled SVG) or `expo-image`, backed by an offline high-contrast initials fallback. |
+| **2 (Stickers)** | **Trazo** | `https://trazo.akoder.xyz/` | `npm i trazo-stickers` — **162 hand-drawn SVG stickers across 14 categories** (`arrows`, `cats`, `characters`, `food`, `games`, `hearts`, `music`, `nature`, `ocean`, `retro-tech`, `school`, `sports`, `symbols`, `winter`) | **Web:** `trazo-stickers` or copy-paste SVG. **React Native:** Bundle static SVGs via `react-native-svg`. Use selectively for consumer/creative empty states, onboarding, and interactive moments. |
 
 ---
 

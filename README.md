@@ -76,10 +76,11 @@ node ./bin/install.mjs --agent all --global --force
 
 ---
 
-## Bundled Verification Scripts
+## Bundled Catalog & Verification Scripts
 
-Every skill stays deterministic by verifying math, reference images, and static code rather than eyeballing:
+Doomskills ships with a **verified, compressed 24,828-item offline catalog** (`data/*.json.gz` — 3,094 Web components, 280 React Native components, 21,097 icons, 195 Winkfold avatars, and 162 Trazo stickers across all 27 libraries) queried via zero-dependency CLI scripts so agents never hallucinate component names or bloat context:
 
+- **`scripts/lookup.py`** — Priority-aware instant search (`component`, `icon`, `avatar`, `sticker`, `stats`) returning exact install commands, packages, free/pro tier filtering, harmonization flags, and explicit `NOT_FOUND` escalation.
 - **`scripts/verify_design_math.py`** — WCAG 2.2 contrast (with `--alpha`), zoom-safe fluid `clamp()`, `oklch` / `hex-to-oklch`, gamut-clamped OKLCH ramps (`brand` / `neutral` + custom dark canvas), damped harmonic springs, concentric border radii, and optical buttons.
 - **`scripts/analyze_reference_image.py`** — PIL + NumPy screenshot analyzer that calibrates DPR, erodes anti-aliasing halos for Hex/OKLCH palettes, measures bands/margins/gutters/cap-height fonts, audits 4px grid compliance, and tags `[MEASURED]` vs. `[ESTIMATED]`.
 - **`scripts/audit_ui_code.py`** — static craft & accessibility linter catching raw hex literals, unreplaced `outline: none`, off-ladder `z-index`, zoom-unsafe `clamp()`, layout transitions, missing reduced-motion guards, and emoji UI chrome.
@@ -96,18 +97,23 @@ doomskills/
 └── skills/
     ├── doomify/
     │   ├── SKILL.md
+    │   ├── data/                           # Compressed 24,828-item catalog (*.json.gz + manifest.json)
     │   ├── references/
-    │   └── scripts/
+    │   └── scripts/                        # lookup.py, verify_design_math.py, analyze_reference_image.py, audit_ui_code.py
     ├── doomify-alignment/
     │   ├── SKILL.md
     │   ├── references/alignment-rules.md
     │   └── scripts/verify_design_math.py
     ├── doomify-icons/
     │   ├── SKILL.md
-    │   └── references/icon-libraries.md
+    │   ├── data/icons.json.gz              # 21,097 icons across Priority 1->5
+    │   ├── references/icon-libraries.md
+    │   └── scripts/lookup.py
     └── doomify-avatars/
         ├── SKILL.md
-        └── references/avatar-and-sticker-libraries.md
+        ├── data/avatars-stickers.json.gz   # 195 Winkfold avatars + 162 Trazo stickers
+        ├── references/avatar-and-sticker-libraries.md
+        └── scripts/lookup.py
 ```
 
 ---

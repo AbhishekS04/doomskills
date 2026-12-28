@@ -44,13 +44,13 @@ function discoverSkills() {
 
 function printHelp(available) {
   console.log(`
-doomify-skills — Install the Doomify UI Design Engineering Agent Skills
+doomskills — Install the Doomify UI Design Engineering Agent Skills
 
 Available skills:
   ${available.join(", ")}
 
 Usage:
-  doomify-skills [options]
+  doomskills [options]
 
 Options:
   -s, --skill <name>    Install specific skill(s) (repeatable or comma-separated); defaults to all
