@@ -1,11 +1,13 @@
 {
   "scraped_at": "2026-12-28T00:15:30Z",
   "totals": {
-    "web_components": 3094,
+    "web_components": 3598,
     "rn_components": 280,
     "icons": 21097,
     "avatars": 195,
-    "stickers": 162
+    "stickers": 162,
+    "inspirations": 148,
+    "font_pairings": 18
   },
   "sources": [
     {
@@ -276,6 +278,56 @@
       "status": "ok",
       "method_used": "llms-full",
       "item_count": 162,
+      "error": null
+    },
+    {
+      "id": "vengeanceui",
+      "group": "web_components",
+      "priority": 2,
+      "url": "https://www.vengenceui.com/",
+      "status": "ok",
+      "method_used": "registry+sitemap",
+      "item_count": 303,
+      "error": null
+    },
+    {
+      "id": "magicui",
+      "group": "web_components",
+      "priority": 3,
+      "url": "https://magicui.design/",
+      "status": "ok",
+      "method_used": "registry",
+      "item_count": 201,
+      "error": null
+    },
+    {
+      "id": "designeer-inspiration",
+      "group": "inspirations",
+      "priority": 1,
+      "url": "https://designeer.xyz/inspiration",
+      "status": "ok",
+      "method_used": "curated-scrape",
+      "item_count": 148,
+      "error": null
+    },
+    {
+      "id": "doomify-fonts",
+      "group": "font_pairings",
+      "priority": 1,
+      "url": "https://fontsource.org/",
+      "status": "ok",
+      "method_used": "curated",
+      "item_count": 18,
+      "error": null
+    },
+    {
+      "id": "svgl",
+      "group": "brand_logos",
+      "priority": 1,
+      "url": "https://svgl.app/",
+      "status": "ok",
+      "method_used": "live-api",
+      "item_count": 500,
       "error": null
     }
   ]

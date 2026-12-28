@@ -21,7 +21,7 @@ Fix layout, spacing, padding, optical alignment, concentric radii, and overflow 
 ## Core Scope Guardrail (`MUST`)
 
 - **Surgical edits only:** Preserve the user's existing palette, fonts, copy, and overall aesthetic unless an alignment fix requires adjusting spacing, padding, radius, grid tracks, or flex alignment.
-- **No guessing:** Verify button padding, concentric radii, and grid splits with [`scripts/verify_design_math.py`](./scripts/verify_design_math.py) instead of eyeballing pixel tweaks.
+- **No guessing:** Verify button padding, concentric radii, and grid splits with [`scripts/verify-design-math.ts`](./scripts/verify-design-math.ts) instead of eyeballing pixel tweaks.
 
 ---
 
@@ -47,8 +47,8 @@ Follow [references/alignment-rules.md](./references/alignment-rules.md):
 - Snap spacing to the `4px` grid (`2px` reserved solely for optical micro-nudges) and restore $d_{\text{inner}} < d_{\text{sibling}} < d_{\text{section}}$.
 - Replace `justify-between` dead voids in variable-height sibling columns with top-aligned flow (`justify-start`) and explicit `16–24px` gaps.
 - Align multi-line list icons to line 1 (`height: 1lh` on Web; `marginTop: Math.round((lineHeight - iconSize) / 2)` on RN).
-- Reduce leading horizontal button padding by `4px` beside leading icons (`verify_design_math.py optical-button <font_px> --size sm|md|lg`) and give inline `<kbd>` keycaps balanced edge breathing room.
-- Fix concentric nested radii (`verify_design_math.py radius <outer> <padding>`).
+- Reduce leading horizontal button padding by `4px` beside leading icons (`verify-design-math.ts optical-button <font_px> --size sm|md|lg`) and give inline `<kbd>` keycaps balanced edge breathing room.
+- Fix concentric nested radii (`verify-design-math.ts radius <outer> <padding>`).
 - Enforce `minmax(0, 1fr)` on CSS grids, `min-w-0` (`minWidth: 0`) on flex text children, and `SafeAreaView` + `≥44pt` iOS / `≥48dp` Android touch targets on RN.
 
 ### Step 4 — Verify Across Viewports & Edge States

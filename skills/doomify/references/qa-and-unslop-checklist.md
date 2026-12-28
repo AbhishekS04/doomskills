@@ -1,21 +1,24 @@
 # QA Gates & Unslop Review Checklist
 
-Never declare a UI design or implementation finished based on visual self-approval alone. Run [`scripts/audit_ui_code.py`](../scripts/audit_ui_code.py) on generated code and verify every applicable gate below (`[All]` applies to Web & React Native; `[Web]` and `[RN]` mark platform-specific checks). Fix every failing `MUST` check and re-verify before handoff.
+Never declare a UI design or implementation finished based on visual self-approval alone. Run [`scripts/audit-ui-code.ts`](../scripts/audit-ui-code.ts) on generated code **and** (for Web builds) run live rendered inspection with [`scripts/blood-eye.ts`](../scripts/blood-eye.ts) (`blood-browser`, ~10–25 MB RAM) across Desktop/Tablet/Mobile in Light + Dark modes. Verify every applicable gate below (`[All]` applies to Web & React Native; `[Web]` and `[RN]` mark platform-specific checks). Fix every failing `MUST` check and re-verify before handoff.
 
 ---
 
 ## Gate 1 — Tokens, Contrast & Mathematical Integrity
 - [ ] **`MUST` [All]** Zero hardcoded hex/RGB values in component files — every color references a semantic token.
-- [ ] **`MUST` [All]** All text-on-surface pairs verified via `verify_design_math.py contrast`: `≥ 4.5:1` (normal text — explicitly including **muted eyebrow/micro-labels AND tinted status badges/pills** like green-on-dark-green or red-on-dark-red!), `≥ 3.0:1` (large text `≥ 24px` or `≥ 18.66px` bold).
+- [ ] **`MUST` [All]** All text-on-surface pairs verified via `verify-design-math.ts contrast`: `≥ 4.5:1` (normal text — explicitly including **muted eyebrow/micro-labels AND tinted status badges/pills** like green-on-dark-green or red-on-dark-red!), `≥ 3.0:1` (large text `≥ 24px` or `≥ 18.66px` bold).
 - [ ] **`MUST` [All]** Interactive control borders, focus rings, and chart series pass `≥ 3.0:1` non-text contrast (WCAG 1.4.11); chart series also differentiate without hue alone (dashes/markers/labels).
 - [ ] **`MUST` [All]** Spacing obeys the `4px` base grid (`2px` optical micro-nudges only) and proximity inequality $d_{\text{inner}} < d_{\text{sibling}} < d_{\text{section}}$.
 - [ ] **`MUST` [All]** Tightly nested bezels/frames (`p < r_outer` and `p ≤ 24px`) obey $r_{\text{inner}} = \max(0, r_{\text{outer}} - p)$; deeper cards (`p >= r_outer` or `p > 24px`) use independent semantic radii instead of collapsing to `0px`.
 - [ ] **`MUST` [Web]** Every fluid CSS `clamp()` includes a `rem` component so `200%` text zoom scales (WCAG 1.4.4).
-- [ ] **`MUST` [All]** Components and icons follow user priority order ([component-libraries.md](./component-libraries.md) & [icon-and-asset-libraries.md](./icon-and-asset-libraries.md)), with fallback icons visually matched and zero silent icon substitutions.
+- [ ] **`MUST` [All]** Components and icons genuinely sourced from user priority order ([component-libraries.md](./component-libraries.md) & [icon-and-asset-libraries.md](./icon-and-asset-libraries.md)) via `scripts/lookup.ts` — zero hand-coded substitutes for catalog components, zero leaked `lucide-react` icons inside copied registry snippets, fallback icons visually matched, zero silent icon substitutions, and clickable library quick-links provided to the user.
+- [ ] **`MUST` [Web]** Live `/moodboard` route built and verified on localhost (palette + Light/Dark toggle, typography combinations, real Priority 1–16 component specimens + quick-links, Priority 1–5 icon specimens + quick-links) prior to full-site sign-off.
 
-## Gate 2 — Static Craft, Semantics & Accessibility
-Run `python3 scripts/audit_ui_code.py <src_dir>` first, then verify:
+## Gate 2 — Static Craft, Semantics, Bundle Splitting & Accessibility
+Run `node scripts/audit-ui-code.ts <src_dir> --dist dist` first, then verify:
 - [ ] **`MUST` [Web]** Zero `outline: none` / `focus:outline-none` without an explicit `:focus-visible` ring (`≥ 2px`, `≥ 3:1` contrast, `2px` offset).
+- [ ] **`MUST` [Web]** Zero leaked `lucide-react` / `@heroicons` imports from copied registry snippets and zero silent Tailwind v4 typos like `border-1.5` (use `border-[1.5px]`).
+- [ ] **`SHOULD` [Web]** Lazy-split `/moodboard`, heavy charts, or 3D canvases with `React.lazy()` so no single production JS chunk exceeds `250 KB` gzipped; before final deploy, ask the user whether to keep `/moodboard` or strip it from the production bundle.
 - [ ] **`MUST` [All]** Zero layout-triggering animations (`width`, `height`, `top`, `left`, `margin`, `padding`); animate only `transform` and `opacity`.
 - [ ] **`MUST` [All]** Reduced motion honored: `@media (prefers-reduced-motion: reduce)` on Web; `AccessibilityInfo.isReduceMotionEnabled()` in Reanimated hooks on RN.
 - [ ] **`MUST` [Web]** Semantic `<button>` for actions and `<a href>` for URL navigation (zero clickable `<div>`/`<span>`; no nested interactive elements inside cards).
@@ -25,7 +28,8 @@ Run `python3 scripts/audit_ui_code.py <src_dir>` first, then verify:
 - [ ] **`MUST` [All]** Z-index values follow the semantic ladder (`0, 100, 200, 300, 400, 500, 600`) with `isolation: isolate` on Web roots/cards.
 - [ ] **`SHOULD` [All]** `tabular-nums` applied to tables, KPIs, prices, timers; on Web, headings use `text-wrap: balance` and prose uses `text-wrap: pretty; max-width: 65ch`.
 
-## Gate 3 — Alignment, Responsiveness & Live Layout
+## Gate 3 — Alignment, Responsiveness & Live Layout (Blood Browser QA)
+Run `node scripts/blood-eye.ts audit http://127.0.0.1:<port>/ --out-dir <scratch_dir>` (powered by `blood-browser`, ~10–25 MB RAM; use for localhost QA & public inspiration pages only, falling back to Chromium/Chrome if a bleeding-edge WebGL/CSS feature hits a pre-alpha quirk) and visually inspect the captured PNGs, then verify:
 - [ ] **`MUST` [Web]** Zero horizontal overflow (`scrollWidth <= innerWidth`) across Desktop (`1440px`), Tablet (`768px`), and Mobile (`375px` / `390px`); flex children use `min-w-0` and CSS grids use `minmax(0, 1fr)`.
 - [ ] **`MUST` [RN]** Zero horizontal overflow across `360×800` (Android), `375×667` (compact iOS), and `390×844` (baseline iOS); flex text rows use `flex: 1, minWidth: 0`.
 - [ ] **`MUST` [Web]** Valid heading outline (`1` `<h1>` per page, no skipped levels `h1 → h3`); mobile web `<input>` / `<textarea>` / `<select>` font size `≥ 16px` (blocks iOS Safari auto-zoom).

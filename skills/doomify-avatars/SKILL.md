@@ -19,11 +19,11 @@ Upgrade user avatars, workspace badges, onboarding moments, and empty-state illu
 
 ## Non-Negotiable Library Priorities & Lookup (`MUST`)
 
-Query exact avatar packs and sticker slugs via [`scripts/lookup.py`](./scripts/lookup.py) (bundled **195 Winkfold avatars + 162 Trazo stickers** — never guess names):
+Query exact avatar packs and sticker slugs via [`scripts/lookup.ts`](./scripts/lookup.ts) (bundled **195 Winkfold avatars + 162 Trazo stickers** — never guess names):
 
 ```bash
-python3 scripts/lookup.py avatar --pack bauhaus
-python3 scripts/lookup.py sticker coffee notebook music
+node scripts/lookup.ts avatar --pack bauhaus
+node scripts/lookup.ts sticker coffee notebook music
 ```
 
 1. **Avatars (Priority 1):** **`Winkfold`** (`https://winkfold.dev/`, `npm install @winkfold/avatars`) — 195 deterministic SVG avatars across 10 packs (`doodles`, `blocks`, `profiles`, `bloom`, `stamps`, `pixels`, `blots`, `bauhaus`, `planets`, `petals`) + URL API.

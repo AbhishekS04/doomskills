@@ -1,6 +1,6 @@
 # Mathematical UI Engineering, Style Spectrum & Craft Tradeoffs
 
-Replace visual guesswork with deterministic formulas, optical compensation, and verifiable numbers. Run [`scripts/verify_design_math.py`](../scripts/verify_design_math.py) instead of estimating values mentally.
+Replace visual guesswork with deterministic formulas, optical compensation, and verifiable numbers. Run [`scripts/verify-design-math.ts`](../scripts/verify-design-math.ts) instead of estimating values mentally.
 
 ---
 
@@ -44,7 +44,7 @@ Snap all layout spacing to the **4px grid** (`space.0..32` → `0, 4, 8, 12, 16,
 ### Web Fluid `clamp()` Formula (`375px → 1440px`)
 $$m = \frac{y_2 - y_1}{x_2 - x_1}, \qquad b = y_1 - m \cdot x_1, \qquad \text{clamp}\!\left(\frac{y_1}{16}\text{rem},\; \frac{b}{16}\text{rem} + (100m)\text{vw},\; \frac{y_2}{16}\text{rem}\right)$$
 
-**`MUST` [Web]** include a `rem` component in the middle value so `200%` browser text zoom scales cleanly (WCAG 1.4.4). Verify custom ranges via `verify_design_math.py clamp <min> <max>`.
+**`MUST` [Web]** include a `rem` component in the middle value so `200%` browser text zoom scales cleanly (WCAG 1.4.4). Verify custom ranges via `verify-design-math.ts clamp <min> <max>`.
 
 | Role | Min (`375px`) | Max (`1440px`) | Verified Web CSS `clamp()` |
 |---|---|---|---|
@@ -93,11 +93,11 @@ $$w_{\text{col}} = \frac{(W_{\text{viewport}} - 2M) - (N - 1)g}{N}, \qquad w_{\t
 
 ## 5. Perceptual Color (OKLCH), WCAG 2.2 & Surface Craft
 
-- **Why OKLCH:** Equal lightness $L$ guarantees consistent perceived brightness across hues. Always gamut-clamp chroma into sRGB (`verify_design_math.py ramp --mode brand|neutral` and `oklch <L> <C> <H>`).
-- **Contrast Thresholds (`MUST`):** Verify every pair with `verify_design_math.py contrast <fg> <bg> [--alpha <0..1>]`:
+- **Why OKLCH:** Equal lightness $L$ guarantees consistent perceived brightness across hues. Always gamut-clamp chroma into sRGB (`verify-design-math.ts ramp --mode brand|neutral` and `oklch <L> <C> <H>`).
+- **Contrast Thresholds (`MUST`):** Verify every pair with `verify-design-math.ts contrast <fg> <bg> [--alpha <0..1>]`:
   - Normal text: `≥ 4.5:1` (AAA target `≥ 7.0:1`)
   - Large text (`≥ 24px` or `≥ 18.66px` bold), UI borders, focus rings & chart series: `≥ 3.0:1`
-- **Tinted Neutrals:** Inject subtle brand-hue chroma (`C = 0.004–0.012`) into neutrals (`--mode neutral` in `verify_design_math.py ramp`). Avoid harsh raw `#000000` on `#FFFFFF` unless an explicit brutalist/Swiss brief demands it.
+- **Tinted Neutrals:** Inject subtle brand-hue chroma (`C = 0.004–0.012`) into neutrals (`--mode neutral` in `verify-design-math.ts ramp`). Avoid harsh raw `#000000` on `#FFFFFF` unless an explicit brutalist/Swiss brief demands it.
 - **Dark Mode Surfaces:** Default to tinted near-black (`L = 0.14–0.18`), lift cards `+0.03–0.04 L` (`925` stop), lift modals/sheets `+0.06–0.08 L` (`900` stop), and add `1px solid rgba(255,255,255,0.08)` hairlines instead of muddy drop shadows. Apply `-webkit-font-smoothing: antialiased` on high-DPI dark web surfaces.
 - **Text Over Saturated Fills:** Never put muddy grey text on colored surfaces; tint text toward the surface hue or test `mix-blend-mode: plus-lighter` while verifying `≥ 4.5:1`.
 
@@ -127,6 +127,9 @@ $$w_{\text{col}} = \frac{(W_{\text{viewport}} - 2M) - (N - 1)g}{N}, \qquad w_{\t
   | **Playful Consumer** | `300` | `18` | `0.520` | `14.8%` | `444ms` | Stickers, avatars, celebratory badges *(never B2B tables)* |
 - **CSS Easing Curves:** Fast UI `cubic-bezier(0.23, 1, 0.32, 1)` (`150–220ms`); Drawer/Sheet `cubic-bezier(0.32, 0.72, 0, 1)` (`280–320ms`).
 - **Progressive Decay:** For repeat celebratory/onboarding animations, decay duration $d_n = \max(0, d_0(1 - n/N))$ so repeat users hit zero friction.
+- **Lenis Smooth Scrolling (When Requested / Suggested by User):**
+  - Install `lenis` (`import "lenis/dist/lenis.css"`) and remove CSS `scroll-behavior: smooth` from `html` so native smooth scroll never fights Lenis interpolation.
+  - Drive Lenis via a clean `requestAnimationFrame` loop with exponential ease-out (`duration: 1.0–1.15s`), **auto-disable** when `prefers-reduced-motion: reduce` matches, **pause (`lenis.stop()`)** whenever a modal/drawer is open, mark inner scrollable modal containers with `data-lenis-prevent`, and intercept `#anchor` links cleanly via `lenis.scrollTo()`.
 
 ---
 

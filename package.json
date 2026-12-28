@@ -1,7 +1,7 @@
 {
   "name": "doomskills",
-  "version": "2.0.0",
-  "description": "Modular UI/UX design engineering agent skills suite for Web & React Native with a verified 24,828-item component, icon, avatar & sticker catalog.",
+  "version": "3.0.0",
+  "description": "Modular UI/UX design engineering agent skills suite for Web & React Native — 100% pure TypeScript tooling, Blood Browser Eye+Hands QA, 25,498-item role-segregated catalog & live SVGL brand logos.",
   "type": "module",
   "license": "MIT",
   "bin": {
@@ -20,19 +20,24 @@
     "ui-design",
     "design-engineering",
     "design-system",
+    "blood-browser",
+    "typescript",
     "react",
     "react-native",
     "tailwind",
     "figma"
   ],
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=22.6.0"
   },
   "scripts": {
     "install-skills": "node ./bin/install.mjs",
     "list-skills": "node ./bin/install.mjs --list",
-    "lookup": "python3 ./skills/doomify/scripts/lookup.py",
-    "verify-math": "python3 ./skills/doomify/scripts/verify_design_math.py",
-    "audit-ui": "python3 ./skills/doomify/scripts/audit_ui_code.py"
+    "lookup": "node ./skills/doomify/scripts/lookup.ts",
+    "fetch-component": "node ./skills/doomify/scripts/fetch-component.ts",
+    "blood-eye": "node ./skills/doomify/scripts/blood-eye.ts",
+    "verify-math": "node ./skills/doomify/scripts/verify-design-math.ts",
+    "audit-ui": "node ./skills/doomify/scripts/audit-ui-code.ts",
+    "analyze-image": "node ./skills/doomify/scripts/analyze-reference-image.ts"
   }
 }

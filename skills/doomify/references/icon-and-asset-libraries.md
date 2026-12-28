@@ -4,16 +4,16 @@ User asset library selections take strict priority over all general recommendati
 
 ## Deterministic Asset Lookup (`MUST` — Zero Guessing)
 
-Never guess icon names or silently swap unrelated icons. Query the bundled **21,097-icon + 195-avatar + 162-sticker catalog** via [`scripts/lookup.py`](../scripts/lookup.py):
+Never guess icon names or silently swap unrelated icons. Query the bundled **21,097-icon + 195-avatar + 162-sticker catalog** via [`scripts/lookup.ts`](../scripts/lookup.ts):
 
 ```bash
 # Walks Priority 1 -> 5 strictly; returns exact slugs, packages, harmonization flags, or NOT_FOUND escalation
-python3 scripts/lookup.py icon search calendar trash settings --tone duotone
-python3 scripts/lookup.py icon home wallet chart --tone outline --platform rn
+node scripts/lookup.ts icon search calendar trash settings --tone duotone
+node scripts/lookup.ts icon home wallet chart --tone outline --platform rn
 
 # Browse Winkfold avatar packs & search Trazo stickers
-python3 scripts/lookup.py avatar --pack bauhaus
-python3 scripts/lookup.py sticker coffee notebook music
+node scripts/lookup.ts avatar --pack bauhaus
+node scripts/lookup.ts sticker coffee notebook music
 ```
 
 ---

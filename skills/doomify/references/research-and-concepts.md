@@ -4,11 +4,31 @@ Avoid regression to generic AI templates by studying strong real-world reference
 
 ---
 
-## 1. Curated Inspiration Sources (By Product Category)
+## 1. Design Inspiration Websites *(148 Curated Sites — Strictly Segregated from Component Libraries)*
 
-- **Landing Pages & Editorial Web:** Godly (`godly.website`), Land-book (`land-book.com`), Siteinspire (`siteinspire.com`), SaaS Landing Page (`saaslandingpage.com`), Dark.design (`dark.design`), Toggle Supply archive (`toggle.supply`)
-- **Authenticated SaaS & Mobile App UX:** Mobbin (`mobbin.com`), Refero (`refero.design`), Screenlane (`screenlane.com`)
-- **Components & Micro-Interactions:** The Component Gallery (`component.gallery`), Interfaces.dev (`interfaces.dev`), Animations.dev (`animations.dev`)
+> **Category Separation Rule (`MUST`):** Design Inspiration Websites are strictly for studying **layout structure, whitespace, typography, color mood, and visual direction** (never copying IP). Actual component code comes strictly from **Component Libraries** ([component-libraries.md](./component-libraries.md)).
+
+The skill bundles **148 curated Design Inspiration & Reading listings** sourced from `https://designeer.xyz/inspiration` inside `data/inspirations.json.gz` (**110 Galleries**, **34 Reading**, **4 Uncategorised**). Query them deterministically during Phase 2 instead of guessing URLs:
+
+```bash
+# Search curated inspiration galleries by page type, section, or visual style
+node scripts/lookup.ts inspiration "portfolio" "hero" "dark mode" "footer" --category galleries --limit 5
+
+# Search micro-interaction & motion study sites
+node scripts/lookup.ts inspiration "micro-interaction" "motion" "liquid glass" --limit 6
+
+# Search UI craft essays, typography & accessibility reading
+node scripts/lookup.ts inspiration "typography" "animation" "accessibility" --category reading --limit 5
+
+# Visually inspect a public inspiration site using Blood Browser (~10-25 MB RAM)
+node scripts/blood-eye.ts study https://minimal.gallery/ --out /tmp/inspo-study.png
+```
+
+| Category | Indexed Count | High-Signal Standouts |
+|---|---|---|
+| **`galleries`** | `110` | `Godly`, `Minimal Gallery`, `Saaspo`, `SEESAW`, `Supahero`, `Herogrids`, `UI Sections`, `Design Details`, `60fps`, `Details`, `Sombra`, `Dark Mode Design`, `Liquid Glass Design`, `navbar.design`, `footer.design`, `cta.gallery`, `desengs.com`, `Folios Gallery`, `Wall of Portfolios`, `perfolios.`, `Mobbin`, `Screenlane`, `UI Labs`, `Browse.cool` |
+| **`reading`** | `34` | `Interface Craft`, `Refactoring UI`, `Practical Typography`, `Inclusive Components`, `Josh Comeau`, `Design Spells`, `Animations.dev`, `SVG Guide`, `Laws of UX`, `The Shape of AI`, `User Interface Wiki`, `Interfaces`, `Codrops`, `Making Software` |
+| **`uncategorised`** | `4` | `gaki`, `Everyday Life in ASCII`, `Multi-chain Selector`, `iOTA` |
 
 ---
 

@@ -9,7 +9,7 @@ When a user supplies a screenshot, inspiration image, or Figma PNG export, **`MU
 Run the bundled analyzer script first whenever Python + Pillow/NumPy are available:
 
 ```bash
-python3 scripts/analyze_reference_image.py <path/to/image.png> --json /tmp/ref_analysis.json
+node scripts/analyze-reference-image.ts <path/to/image.png> --json /tmp/ref_analysis.json
 ```
 *(Pass `--dpr 2.0` or `--dpr 3.0` explicitly when analyzing cropped UI screenshots.)*
 
@@ -35,7 +35,7 @@ python3 scripts/analyze_reference_image.py <path/to/image.png> --json /tmp/ref_a
 7. **4px / 8px Grid Audit & Token Distillation (`MUST`):**
    - Never copy raw `23px` or `93px` raster noise into CSS. Snap deviations `≤ 2px` to clean `4px` grid tokens (`23px → 24px / --space-6`, `93px → 96px / --space-24`). Flag deviations `> 2px` explicitly.
 8. **WCAG 2.2 Contrast Verification & Safe Adjustment:**
-   - Check extracted foreground/background pairs via `verify_design_math.py contrast`.
+   - Check extracted foreground/background pairs via `verify-design-math.ts contrast`.
    - If the reference image itself fails WCAG 2.2 AA (common in concept shots), **preserve the hue and visual mood** while shifting OKLCH lightness $L$ just enough to pass `≥ 4.5:1` (text) or `≥ 3.0:1` (UI controls), and note the upgrade transparently.
 9. **Closed-Loop Verification:** After rendering in code, compare layout alignment, whitespace density, and visual fidelity against the reference at the matching logical viewport width.
 

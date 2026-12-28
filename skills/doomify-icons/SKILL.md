@@ -19,14 +19,14 @@ Add, replace, audit, or harmonize icons in an **existing** Web or React Native U
 
 ## Non-Negotiable Priority Order (`MUST`)
 
-Resolve **every single icon** deterministically by running [`scripts/lookup.py`](./scripts/lookup.py) against the bundled **21,097-icon catalog** (never guess icon names and never read `data/icons.json.gz` directly):
+Resolve **every single icon** deterministically by running [`scripts/lookup.ts`](./scripts/lookup.ts) against the bundled **21,097-icon catalog** (never guess icon names and never read `data/icons.json.gz` directly):
 
 ```bash
-python3 scripts/lookup.py icon search calendar trash settings --tone duotone
-python3 scripts/lookup.py icon home wallet chart --tone outline --platform rn
+node scripts/lookup.ts icon search calendar trash settings --tone duotone
+node scripts/lookup.ts icon home wallet chart --tone outline --platform rn
 ```
 
-Priority chain enforced automatically by `lookup.py`:
+Priority chain enforced automatically by `lookup.ts`:
 1. **`D2 Studio Icons`** (`https://icons.d2studio.dev/`, `@icons-d2/react` / `@icons-d2/react-native`, 14,458 icons)
 2. **`PixilUI Icons`** (`https://icons.pixilui.com/`, `@pixilui/icons`, 1,653 animated/stateful icons)
 3. **`Reicon`** (`https://reicon.dev/`, `reicon-react` / `reicon-react-native`, 2,707 Outline/Filled icons)

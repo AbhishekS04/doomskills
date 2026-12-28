@@ -1,6 +1,6 @@
 # Alignment, Spacing, Padding & Layout Reference
 
-Self-contained engineering rules for `doomify-alignment`. Run [`scripts/verify_design_math.py`](../scripts/verify_design_math.py) when verifying button geometry or concentric radii.
+Self-contained engineering rules for `doomify-alignment`. Run [`scripts/verify-design-math.ts`](../scripts/verify-design-math.ts) when verifying button geometry or concentric radii.
 
 ---
 
@@ -42,7 +42,7 @@ $$d_{\text{inner}} \;<\; d_{\text{sibling}} \;<\; d_{\text{section}}$$
 3. **Optical Button & Keycap Padding:**
    - Horizontal padding **`MUST`** exceed vertical padding ($p_x \approx 1.75\text{–}2.0 \times p_y$, snapped to `4px`).
    - **Leading-Icon Compensation:** Reduce leading horizontal padding by **`4px`** when a leading icon is present (`padding-inline-start: calc(var(--px) - 4px)`).
-   - **Standard Heights:** `sm 32px`, `md 40px`, `lg 48px` (mobile primary CTAs **`MUST`** be `48pt/dp` visual height). Verify via `verify_design_math.py optical-button <font_px> --size sm|md|lg`.
+   - **Standard Heights:** `sm 32px`, `md 40px`, `lg 48px` (mobile primary CTAs **`MUST`** be `48pt/dp` visual height). Verify via `node scripts/verify-design-math.ts optical-button <font_px> --size sm|md|lg`.
    - **Inline `<kbd>` Keycaps Inside Buttons:** Match the keycap's vertical/right inset to the button's inner rhythm (`gap: 8px`, right padding `≥ 8–10px`, never flush against the button border).
 4. **Geometric Center vs. Visual Centroid:**
    - Shift play triangles (`▶`) inside circles **`+8–10%` of the triangle glyph width** to the right (e.g., `translateX(2px)` on a `20–24px` triangle inside a `40px` circle).
@@ -65,7 +65,7 @@ $$d_{\text{inner}} \;<\; d_{\text{sibling}} \;<\; d_{\text{section}}$$
 
 ## 4. Concentric Border Radii (`MUST`)
 
-Run `verify_design_math.py radius <outer_px> <padding_px>`:
+Run `node scripts/verify-design-math.ts radius <outer_px> <padding_px>`:
 - **Tight Bezels, Frames & Pill Shells (`p < r_outer` and `p ≤ 24px`):**
   $$r_{\text{inner}} = r_{\text{outer}} - p$$
   *(Example: `16px` outer bezel + `8px` padding → `8px` inner frame; `24px` mobile card + `16px` padding → `8px` inner well.)*

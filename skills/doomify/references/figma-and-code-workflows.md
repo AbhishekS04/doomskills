@@ -56,7 +56,7 @@ Execute these 9 steps whenever Figma is part of the workflow:
    - **Web annotations:** (a) text truncation / `min-w-0`, (b) loading skeleton geometry, (c) empty + empty-filtered & error states, (d) keyboard Tab order & modal focus trapping, (e) motion timing/spring tokens, (f) Icon Priority `1 → 5` source.
    - **React Native mobile annotations:** All of the above PLUS (g) bottom sheet snap detents (e.g., `55%` / `88%`), (h) keyboard-open layout push behavior, (i) safe-area inset zones (Dynamic Island / Home Indicator), (j) haptic trigger points (`impactAsync` / `selectionAsync`), (k) pull-to-refresh behavior, and (l) Dynamic Type `1.5×` reflow rules.
 8. **Build Against Semantic Tokens Only:**
-   - Implement screens consuming semantic tokens and prioritized component/icon libraries; run `scripts/audit_ui_code.py` in CI to fail on raw hex literals.
+   - Implement screens consuming semantic tokens and prioritized component/icon libraries; run `scripts/audit-ui-code.ts` in CI to fail on raw hex literals.
 9. **Visual Parity Review Loop:**
    - Compare rendered Desktop + Mobile browser screenshots (or iOS Simulator + Android Emulator captures for RN) against Figma PNG exports across Light/Dark and all 5 async states before sign-off.
 
@@ -64,25 +64,27 @@ Execute these 9 steps whenever Figma is part of the workflow:
 
 ## Workflow B: Without Figma (Code-First Design Engineering)
 
-Never jump straight into page JSX when working without Figma. Execute these 9 steps:
+Never jump straight into full-site page JSX when working without Figma. Execute these 10 steps:
 
 1. **Lock a 1-Page `DESIGN_BRIEF.md`:**
-   - Record Phase 0 Intake decisions, chosen Concept from Phase 3, aesthetic band parameters, polarity, font pairing, icon tone + Priority 1 base pack, motion appetite, and non-negotiable constraints.
+   - Record Phase 0 Intake decisions, chosen Concept from Phase 3, aesthetic band parameters, polarity, font pairing, icon tone + Priority 1 base pack, motion/Lenis appetite, and non-negotiable constraints.
 2. **Author Token Files First (`tokens/design-tokens.json` → `styles/tokens.css` / `tokens/rn-tokens.ts`):**
-   - Run `scripts/verify_design_math.py` for OKLCH ramps, WCAG 2.2 AA contrast pairs, fluid `clamp()` scales (Web), concentric radii, and spring presets before writing any component markup.
-3. **Scaffold Prioritized Components & `<AppIcon>` Wrapper:**
-   - Pull base UI components following [component-libraries.md](./component-libraries.md) (Web 1–16 or RN 1–4), pairing with `Base UI` / `React Aria` headless primitives on Web where complex WAI-ARIA behavior is needed.
-   - Retokenize copied components immediately to use semantic tokens.
-   - Create Web or RN `<AppIcon>` wired to Icon Priority 1 → 5 ([icon-and-asset-libraries.md](./icon-and-asset-libraries.md)).
-4. **Build One High-Craft Vertical Slice First:**
-   - Implement the **Hero + Primary Feature** (or primary mobile/app screen) first using real, domain-accurate copy and realistic data — **never `Lorem ipsum` or `John Doe`**. Nail spacing, typographic hierarchy, and visual rhythm before building secondary sections.
-5. **Tune Complex Visuals Iteratively:**
+   - Run `scripts/verify-design-math.ts` for OKLCH ramps, WCAG 2.2 AA contrast pairs (including eyebrows & tinted badges), fluid `clamp()` scales (Web), concentric radii, and spring presets before writing any component markup.
+3. **Pull Real Prioritized Components & `<AppIcon>` Wrapper (`MUST`):**
+   - Query `scripts/lookup.ts component` and pull real components from [component-libraries.md](./component-libraries.md) (Web 1–16 or RN 1–4) via their registry/CLI, pairing with `Base UI` / `React Aria` headless primitives on Web where complex WAI-ARIA behavior is needed. Never hand-code catalog animations/blurs/controls from scratch.
+   - Retokenize copied components immediately to semantic tokens and replace any bundled Lucide icons with `<AppIcon>` wired to Icon Priority 1 → 5 ([icon-and-asset-libraries.md](./icon-and-asset-libraries.md)).
+4. **Build & Run Live `/moodboard` on Localhost for Sign-Off (`MUST`):**
+   - Before building full site pages, create a **`/moodboard`** route in the `npm` app showcasing: (a) live Light/Dark **Color Palette** with WCAG contrast badges, (b) **Typography & Text Combinations** with real domain headlines, (c) interactive previews of the pulled **Priority 1–16 Components** with clickable source quick-links, (d) **Priority 1–5 Icon Specimens** with quick-links (plus optional Winkfold/Trazo only if fitting), and (e) **Motion / Blur / Spacing / Radii** previews.
+   - Start the localhost dev server, share `http://localhost:<port>/moodboard` + clickable library quick-links with the user, and iterate on `/moodboard` until the user approves the direction.
+5. **Build One High-Craft Vertical Slice First:**
+   - After `/moodboard` sign-off, implement the **Hero + Primary Feature** (or primary mobile/app screen) first using real, domain-accurate copy and realistic data — **never `Lorem ipsum`, `John Doe`, or internal skill/QA jargon**. Nail spacing, typographic hierarchy, and visual rhythm before building secondary sections.
+6. **Tune Complex Visuals Iteratively:**
    - For intricate springs, bento grid balances, charts (**Bklit Charts**), or dot-matrix states (**Dotmatrix**), dial constants systematically (optionally via a temporary dev-only control strip), record winning values into tokens, and delete temporary controls.
-6. **Wire & Stress-Test All 5 Universal States (`MUST`):**
-   - Build and visually inspect **Ideal**, **Loading** (geometry-matched skeletons), **Empty** + **Empty-Filtered**, **Error** (human-readable reason + Retry CTA), and **Overflow / Long Strings** (`2×` longer text, `min-w-0` / `minWidth: 0`, reduced motion).
-7. **Run Programmatic Static Craft & A11y Audit:**
-   - Execute `python3 scripts/audit_ui_code.py <src_dir>` and fix every reported issue (raw hex, unreplaced `outline: none`, off-ladder z-index, zoom-unsafe `clamp()`, layout animations, emoji chrome).
-8. **Verify Live Responsive Layout & Platform Ergonomics:**
+7. **Wire & Stress-Test All 5 Universal States (`MUST`):**
+   - Build and visually inspect **Ideal**, **Loading** (geometry-matched skeletons), **Empty** + **Empty-Filtered**, **Error** (human-readable reason + Retry CTA), and **Overflow / Long Strings** (`2×` longer text, `min-w-0` / `minWidth: 0`, reduced motion) — without exposing debug state-switcher bars in production UI.
+8. **Run Programmatic Static Craft & A11y Audit:**
+   - Execute `node scripts/audit-ui-code.ts <src_dir>` and fix every reported issue (raw hex, unreplaced `outline: none`, off-ladder z-index, zoom-unsafe `clamp()`, layout animations, emoji chrome).
+9. **Verify Live Responsive Layout & Platform Ergonomics:**
    - Inspect Desktop (`1440×900`), Tablet (`768px`), and Mobile (`375×812` / `390×844`) — or iOS + Android simulators (`375×667`, `390×844`, `360×800`, `1.5×` Dynamic Type) for React Native — confirming zero horizontal overflow, compliant touch targets, and contrast.
-9. **Final Unslop & Consistency Pass:**
-   - Run [qa-and-unslop-checklist.md](./qa-and-unslop-checklist.md), fix every issue, and re-verify before delivering.
+10. **Final Unslop & Consistency Pass:**
+    - Run [qa-and-unslop-checklist.md](./qa-and-unslop-checklist.md), fix every issue, and re-verify before delivering.
