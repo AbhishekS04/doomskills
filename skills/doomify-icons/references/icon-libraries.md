@@ -18,10 +18,10 @@ Self-contained reference for `doomify-icons`. User icon selections strictly over
 
 ## 2. Resolution, Fallback Harmonization & Escalation Protocol (`MUST`)
 
-1. **Check Priority 1 (`icons.d2studio.dev`) first** for every icon. Lock one consistent base pack matching the user's icon tone (*Solar Duotone*, *Solar Outline/Linear*, *Solar Bold*, or *Pixelarticons* only for explicit pixel themes).
+1. **Query the bundled local catalog first (`node scripts/lookup.ts icon ...`)** — resolution is 100% offline against `data/icons.json.gz` (no runtime web scraping of external icon sites). Lock one consistent base pack inside Priority 1 (`d2studio-icons`) matching the user's icon tone (*Solar Duotone*, *Solar Outline/Linear*, *Solar Bold*, or *Pixelarticons* only for explicit pixel themes).
 2. **Fall back strictly `2 → 3 → 4 → 5`** only when missing from higher priorities:
-   - **React Native routing:** Priority 1 (`D2 Studio Icons`) and Priority 3 (`Reicon`) ship native RN support. If a Priority 2 (`PixilUI`) icon is Web-only DOM animation, either import its static SVG via `react-native-svg` or step cleanly to Priority 3 (`Reicon`) and note it.
-   - **Offline planning rule:** Never invent unverified icon component names when offline—mark unverified lookups `[VERIFY AT REGISTRY]` and still escalate genuinely unavailable niche concepts immediately.
+   - **React Native routing:** Priority 1 (`D2 Studio Icons`) and Priority 3 (`Reicon`) ship native RN packages (`@icons-d2/react-native`, `reicon-react-native`). For Web-only libraries (`2`, `4`, `5`) on RN, import static SVGs via `react-native-svg` or run `lookup.ts icon --platform rn --rn-native-only`.
+   - **Zero guessing:** Only use verified slugs returned by `scripts/lookup.ts` from the bundled offline index; never invent icon names or browse untrusted third-party sites at runtime.
 3. **Harmonize Every Fallback Icon (`MUST`):**
    - **Locked size steps:** `14 | 16 | 20 | 24 | 32 | 40` px/pt only (never `15px`, `17px`, `23px`).
    - **Optical bounding box:** Normalize to `24×24` viewBox with `~2px` live-area padding (`opticalScale: 0.85–0.92` if a fallback fills edge-to-edge).

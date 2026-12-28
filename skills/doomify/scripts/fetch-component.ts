@@ -56,7 +56,7 @@ function parseCli(argv: string[]) {
 function resolveFromCatalog(library: string, slug: string): { registryUrl: string; docsUrl: string | null; name: string } | null {
   const gzPath = path.join(DATA_DIR, "components-web.json.gz");
   if (!fs.existsSync(gzPath)) return null;
-  const ds = JSON.parse(zlib.gunzipSync(fs.readFileSync(gzPath)).toString("utf8"));
+  const ds = JSON.parse(zlib.gunzipSync(fs.readFileSync(gzPath), { maxOutputLength: 32 * 1024 * 1024 }).toString("utf8"));
   const hit = (ds.components || []).find(
     (c: any) => String(c.library).toLowerCase() === library.toLowerCase() && String(c.slug).toLowerCase() === slug.toLowerCase()
   );
@@ -157,6 +157,34 @@ function retokenizeSource(code: string, cnImport: string, sourceHeader: string, 
   return { transformed: out, retokenizedCount, leakedIcons, rawHexHits };
 }
 
+const ALLOWED_REGISTRY_HOSTS = new Set([
+  "magicui.design",
+  "www.vengenceui.com",
+  "vengenceui.com",
+  "www.great-ui.com",
+  "great-ui.com",
+  "www.rareui.com",
+  "rareui.com",
+  "smoothui.dev",
+  "beui.dev",
+  "www.obsidianui.dev",
+  "obsidianui.dev",
+  "ui.unlumen.com",
+  "componentry.dev",
+  "bklit.com",
+  "dotmatrix.zzzzshawn.cloud",
+  "registry.watermelon.sh",
+  "ui.watermelon.sh",
+  "easyui.site",
+  "uiarc.dev",
+  "reactbits.dev",
+  "opensourceui.in",
+  "transitions.dev",
+  "www.toggle.supply",
+  "toggle.supply",
+  "raw.githubusercontent.com",
+]);
+
 function validateRegistryUrl(rawUrl: string): URL {
   let parsed: URL;
   try {
@@ -168,17 +196,8 @@ function validateRegistryUrl(rawUrl: string): URL {
     throw new Error(`Only https:// registry URLs are permitted (got "${parsed.protocol}")`);
   }
   const host = parsed.hostname.toLowerCase();
-  const isPrivate =
-    host === "localhost" ||
-    host === "127.0.0.1" ||
-    host === "::1" ||
-    host === "[::1]" ||
-    /^10\./.test(host) ||
-    /^192\.168\./.test(host) ||
-    /^169\.254\./.test(host) ||
-    /^172\.(1[6-9]|2\d|3[01])\./.test(host);
-  if (isPrivate) {
-    throw new Error(`Refusing private/loopback registry host: ${host}`);
+  if (!ALLOWED_REGISTRY_HOSTS.has(host)) {
+    throw new Error(`Refusing untrusted registry host "${host}". Only allowlisted catalog registry domains are permitted.`);
   }
   return parsed;
 }

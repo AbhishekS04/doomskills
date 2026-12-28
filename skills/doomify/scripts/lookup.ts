@@ -226,7 +226,7 @@ function loadCatalog(filename: string): any | null {
   const gzPath = path.join(DATA_DIR, `${filename}.gz`);
   const rawPath = path.join(DATA_DIR, filename);
   if (fs.existsSync(gzPath)) {
-    return JSON.parse(zlib.gunzipSync(fs.readFileSync(gzPath)).toString("utf8"));
+    return JSON.parse(zlib.gunzipSync(fs.readFileSync(gzPath), { maxOutputLength: 32 * 1024 * 1024 }).toString("utf8"));
   }
   if (fs.existsSync(rawPath)) {
     return JSON.parse(fs.readFileSync(rawPath, "utf8"));

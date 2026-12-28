@@ -10,7 +10,7 @@ description: >-
 license: MIT
 metadata:
   author: Abhishek
-  version: "1.0.0"
+  version: "3.0.1"
   platforms: "web,react-native"
 ---
 

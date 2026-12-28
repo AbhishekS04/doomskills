@@ -9,7 +9,7 @@ description: >-
 license: MIT
 metadata:
   author: Abhishek
-  version: "2.0.0"
+  version: "3.0.1"
   platforms: "web,react-native"
 ---
 
@@ -19,7 +19,7 @@ Upgrade user avatars, workspace badges, onboarding moments, and empty-state illu
 
 ## Non-Negotiable Library Priorities & Lookup (`MUST`)
 
-Query exact avatar packs and sticker slugs via [`scripts/lookup.ts`](./scripts/lookup.ts) (bundled **195 Winkfold avatars + 162 Trazo stickers** — never guess names):
+Query exact avatar packs and sticker slugs **100% offline** via [`scripts/lookup.ts`](./scripts/lookup.ts) (bundled **195 Winkfold avatars + 162 Trazo stickers** — zero live scraping, never guess names):
 
 ```bash
 node scripts/lookup.ts avatar --pack bauhaus
